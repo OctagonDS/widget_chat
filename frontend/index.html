@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI Support Chat — тест (ESM)</title>
+  <!-- <meta http-equiv="Content-Security-Policy"
+        content="
+          default-src 'self';
+          script-src  'self' http://localhost 'unsafe-inline';
+          style-src   'self' http://localhost 'unsafe-inline';
+          connect-src 'self' ws://localhost ws://127.0.0.1:8000;
+          img-src     'self' data:;
+        "> -->
+  <link rel="stylesheet" href="http://localhost/ai-chat.css">
+</head>
+<body>
+  <h1>AI Support Chat тест страница</h1>
+
+  <script>
+    window.OctagonChatConfig = {
+      socketUrl: "ws://localhost/ws",
+      tenant: "traderiq"
+    };
+  </script>
+
+  <script type="module">
+    import { mountChat } from 'http://localhost/ai-chat.js';
+    mountChat({ socketUrl: window.OctagonChatConfig.socketUrl });
+  </script>
+</body>
+</html>
+
+
+<!-- <link rel="stylesheet" href="https://widget.octagonds.tech/ai-chat.css">
+<script>
+  window.OctagonChatConfig = {
+    socketUrl: "wss://widget.octagonds.tech/ws",
+    tenant: "traderiq",
+  };
+</script>
+<script type="module">
+  import { mountChat } from "https://widget.octagonds.tech/ai-chat.js";
+  mountChat({ socketUrl: window.OctagonChatConfig.socketUrl });
+</script> -->
+
+
+<!-- <div id="sbw_e7y2mu"></div>
+<script src="//widget.simplybook.it/v2/widget/widget.js"></script> -->

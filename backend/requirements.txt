@@ -1,0 +1,4 @@
+fastapi
+openai
+qdrant-client
+uvicorn[standard]

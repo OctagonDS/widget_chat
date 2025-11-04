@@ -1,0 +1,42 @@
+# widget.octagonds.tech {
+#     encode gzip
+#     root * /srv
+#     file_server
+
+#     @ws {
+#         path /ws
+#         header Connection *Upgrade*
+#         header Upgrade websocket
+#     }
+#     reverse_proxy @ws api:8000
+
+#     reverse_proxy /healthz api:8000
+
+#     log {
+#         output stdout
+#         format console
+#     }
+# }
+
+:80 {
+    encode gzip
+    root * /srv
+    file_server
+
+    # Явно матчим апгрейд на вебсокет
+    @ws {
+        path /ws
+        header Connection *Upgrade*
+        header Upgrade websocket
+    }
+    reverse_proxy @ws api:8000
+
+    # healthz как обычный HTTP
+    reverse_proxy /healthz api:8000
+
+    # (опционально) логи в консоль для наглядности
+    log {
+        output stdout
+        format console
+    }
+}
